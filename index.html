@@ -1,0 +1,3296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>flower.co — Flowers, Made Personal</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+  --cream:#f8f4ec;
+  --cream-dark:#eee8db;
+  --green:#173c2c;
+  --green-light:#315b47;
+  --gold:#b89a61;
+  --text:#243028;
+  --muted:#747c75;
+  --white:#fffdf8;
+  --border:rgba(23,60,44,.12);
+}
+
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  font-family:"DM Sans",sans-serif;
+  background:var(--cream);
+  color:var(--text);
+  line-height:1.6;
+}
+
+a{
+  color:inherit;
+  text-decoration:none;
+}
+
+button{
+  font-family:inherit;
+}
+
+.container{
+  width:min(1180px,92%);
+  margin:auto;
+}
+
+nav{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:76px;
+  z-index:1000;
+  background:rgba(248,244,236,.92);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--border);
+}
+
+.nav-inner{
+  height:100%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.logo{
+  font-family:"Playfair Display",serif;
+  font-size:28px;
+  color:var(--green);
+  letter-spacing:-.5px;
+}
+
+.nav-links{
+  display:flex;
+  align-items:center;
+  gap:34px;
+  font-size:14px;
+}
+
+.nav-links a{
+  transition:.25s ease;
+}
+
+.nav-links a:hover{
+  color:var(--gold);
+}
+
+.nav-button{
+  background:var(--green);
+  color:white !important;
+  padding:11px 18px;
+  border-radius:30px;
+}
+
+
+/* HERO */
+
+.hero{
+  min-height:100vh;
+  padding-top:76px;
+  display:flex;
+  align-items:center;
+}
+
+.hero-grid{
+  display:grid;
+  grid-template-columns:1.05fr .95fr;
+  gap:70px;
+  align-items:center;
+}
+
+.eyebrow{
+  text-transform:uppercase;
+  letter-spacing:3px;
+  font-size:11px;
+  font-weight:700;
+  color:var(--gold);
+  margin-bottom:20px;
+}
+
+.hero h1{
+  font-family:"Playfair Display",serif;
+  font-size:clamp(54px,7vw,94px);
+  font-weight:400;
+  line-height:.98;
+  letter-spacing:-3px;
+  color:var(--green);
+  margin-bottom:28px;
+}
+
+.hero h1 span{
+  color:var(--gold);
+  font-style:italic;
+}
+
+.hero-text{
+  max-width:530px;
+  color:var(--muted);
+  font-size:17px;
+  margin-bottom:34px;
+}
+
+.hero-actions{
+  display:flex;
+  gap:14px;
+  flex-wrap:wrap;
+}
+
+.btn{
+  border:none;
+  cursor:pointer;
+  padding:14px 24px;
+  border-radius:30px;
+  font-size:14px;
+  font-weight:600;
+  transition:.25s ease;
+}
+
+.btn-primary{
+  background:var(--green);
+  color:white;
+}
+
+.btn-primary:hover{
+  transform:translateY(-2px);
+  background:var(--green-light);
+}
+
+.btn-secondary{
+  background:transparent;
+  color:var(--green);
+  border:1px solid var(--border);
+}
+
+.hero-art{
+  position:relative;
+  height:570px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.art-circle{
+  width:430px;
+  height:430px;
+  border-radius:50%;
+  background:#e7dfd1;
+  position:relative;
+  overflow:hidden;
+}
+
+.hero-stem{
+  position:absolute;
+  width:7px;
+  height:270px;
+  background:var(--green-light);
+  border-radius:10px;
+  bottom:-10px;
+  left:50%;
+  transform-origin:bottom;
+}
+
+.hero-stem.s1{transform:rotate(-23deg);}
+.hero-stem.s2{transform:rotate(0deg);}
+.hero-stem.s3{transform:rotate(23deg);}
+
+.flower{
+  position:absolute;
+  width:100px;
+  height:100px;
+  border-radius:50%;
+}
+
+.flower.one{left:65px;top:95px;}
+.flower.two{left:165px;top:55px;}
+.flower.three{right:55px;top:105px;}
+
+.flower.rose{
+  background:
+    radial-gradient(circle at 50% 50%,#f3c7c3 0 15%,transparent 16%),
+    radial-gradient(circle at 30% 30%,#d98e89 0 27%,transparent 28%),
+    radial-gradient(circle at 70% 30%,#e8aaa5 0 27%,transparent 28%),
+    radial-gradient(circle at 70% 70%,#d18480 0 27%,transparent 28%),
+    radial-gradient(circle at 30% 70%,#e4a09b 0 27%,transparent 28%);
+}
+
+
+/* GENERAL */
+
+section{
+  padding:110px 0;
+}
+
+.section-heading{
+  max-width:650px;
+  margin-bottom:55px;
+}
+
+.section-heading.center{
+  margin-left:auto;
+  margin-right:auto;
+  text-align:center;
+}
+
+.section-heading h2{
+  font-family:"Playfair Display",serif;
+  font-size:clamp(38px,5vw,58px);
+  font-weight:400;
+  line-height:1.05;
+  color:var(--green);
+  margin-bottom:16px;
+}
+
+.section-heading p{
+  color:var(--muted);
+  font-size:16px;
+}
+
+
+/* COLLECTION */
+
+.collection{
+  background:#f2ede3;
+}
+
+.collection-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:20px;
+}
+
+.collection-card{
+  background:var(--white);
+  border-radius:20px;
+  padding:24px;
+  border:1px solid var(--border);
+  transition:.3s ease;
+}
+
+.collection-card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 18px 45px rgba(23,60,44,.08);
+}
+
+.card-art{
+  height:230px;
+  background:#f1ece2;
+  border-radius:15px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin-bottom:22px;
+  position:relative;
+  overflow:hidden;
+}
+
+.card-flower{
+  width:105px;
+  height:105px;
+  position:relative;
+}
+
+.card-flower.rose{
+  border-radius:50%;
+  background:
+    conic-gradient(
+      #d08380,
+      #efbbb7,
+      #c97976,
+      #f2c5c1,
+      #d08380
+    );
+}
+
+.card-flower.lily{
+  background:#fff9ef;
+  clip-path:polygon(
+    50% 0,64% 28%,100% 16%,76% 50%,
+    100% 84%,64% 72%,50% 100%,36% 72%,
+    0 84%,24% 50%,0 16%,36% 28%
+  );
+}
+
+.card-flower.tulip{
+  width:92px;
+  height:110px;
+  background:#d28b88;
+  clip-path:polygon(
+    0 13%,25% 29%,37% 4%,50% 30%,
+    65% 4%,77% 29%,100% 11%,93% 74%,
+    76% 92%,50% 100%,24% 92%,7% 74%
+  );
+}
+
+.card-flower.peony{
+  border-radius:50%;
+  background:
+    radial-gradient(circle at center,#f6d8d7 0 12%,transparent 13%),
+    radial-gradient(circle at 30% 30%,#e7b0b1 0 28%,transparent 29%),
+    radial-gradient(circle at 70% 30%,#d89498 0 28%,transparent 29%),
+    radial-gradient(circle at 70% 70%,#e3aaab 0 28%,transparent 29%),
+    radial-gradient(circle at 30% 70%,#dca2a5 0 28%,transparent 29%);
+}
+
+.collection-card h3{
+  font-family:"Playfair Display",serif;
+  font-size:25px;
+  color:var(--green);
+  margin-bottom:5px;
+}
+
+.collection-card p{
+  color:var(--muted);
+  font-size:14px;
+}
+
+
+/* BUILDER */
+
+.builder{
+  background:#123326;
+  color:white;
+}
+
+.builder .section-heading h2{
+  color:white;
+}
+
+.builder .section-heading p{
+  color:rgba(255,255,255,.65);
+}
+
+.builder .eyebrow{
+  color:#d0b67c;
+}
+
+.builder-layout{
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  gap:30px;
+  align-items:start;
+}
+
+.builder-panel{
+  background:#f8f4ec;
+  color:var(--text);
+  padding:34px;
+  border-radius:24px;
+}
+
+.builder-step{
+  margin-bottom:34px;
+}
+
+.builder-step:last-child{
+  margin-bottom:0;
+}
+
+.step-title{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:16px;
+}
+
+.step-title h3{
+  font-size:16px;
+  color:var(--green);
+}
+
+.step-number{
+  width:28px;
+  height:28px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:50%;
+  background:var(--green);
+  color:white;
+  font-size:12px;
+  font-weight:700;
+}
+
+.flower-choice{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
+}
+
+.flower-option{
+  border:1px solid var(--border);
+  background:white;
+  border-radius:14px;
+  padding:14px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+
+.flower-info{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.flower-dot{
+  width:35px;
+  height:35px;
+  border-radius:50%;
+  flex:none;
+}
+
+.dot-rose{background:#b94f55;}
+.dot-lily{background:#fff9ef;border:1px solid #ddd4c7;}
+.dot-tulip{background:#cf8986;border-radius:45% 45% 40% 40%;}
+.dot-peony{background:#e7aebc;}
+
+.flower-option strong{
+  display:block;
+  font-size:14px;
+}
+
+.flower-option small{
+  color:var(--muted);
+  font-size:12px;
+}
+
+.quantity{
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+
+.quantity button{
+  width:29px;
+  height:29px;
+  border:1px solid var(--border);
+  background:white;
+  border-radius:50%;
+  cursor:pointer;
+  color:var(--green);
+  font-size:16px;
+}
+
+.quantity span{
+  width:18px;
+  text-align:center;
+  font-size:13px;
+  font-weight:600;
+}
+
+.choice-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
+}
+
+.choice-button{
+  border:1px solid var(--border);
+  background:white;
+  padding:15px;
+  border-radius:13px;
+  text-align:left;
+  cursor:pointer;
+  transition:.2s ease;
+}
+
+.choice-button:hover{
+  border-color:var(--green);
+}
+
+.choice-button.active{
+  border-color:var(--green);
+  box-shadow:inset 0 0 0 1px var(--green);
+}
+
+.choice-button strong{
+  display:block;
+  font-size:14px;
+  color:var(--green);
+}
+
+.choice-button span{
+  display:block;
+  font-size:12px;
+  color:var(--muted);
+  margin-top:3px;
+}
+
+
+/* PREVIEW */
+
+.preview-card{
+  position:sticky;
+  top:100px;
+  background:#f8f4ec;
+  color:var(--text);
+  padding:20px;
+  border-radius:24px;
+}
+
+.preview-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:15px;
+}
+
+.preview-top h3{
+  font-family:"Playfair Display",serif;
+  color:var(--green);
+  font-size:24px;
+  font-weight:400;
+}
+
+.preview-count{
+  font-size:12px;
+  color:var(--muted);
+}
+
+.bouquet-preview{
+  height:440px;
+  background:#e9e3d7;
+  border-radius:20px;
+  position:relative;
+  overflow:hidden;
+  --wrapper-top:245px;
+  --tie-y:270px;
+}
+
+
+/* STEM */
+
+.preview-stem{
+  position:absolute;
+  height:5px;
+  background:linear-gradient(90deg,#315b47,#173c2c);
+  border-radius:999px;
+  transform-origin:0 50%;
+  z-index:8;
+}
+
+.preview-stem::before,
+.preview-stem::after{
+  content:"";
+  position:absolute;
+  width:24px;
+  height:11px;
+  background:#315b47;
+  border-radius:100% 0 100% 0;
+}
+
+.preview-stem::before{
+  left:38%;
+  top:-8px;
+  transform:rotate(-25deg);
+}
+
+.preview-stem::after{
+  left:62%;
+  top:3px;
+  transform:rotate(25deg) scaleX(-1);
+}
+
+
+/* FLOWER BASE */
+
+.preview-flower{
+  position:absolute;
+  z-index:30;
+  width:78px;
+  height:78px;
+  transform-origin:center;
+  filter:drop-shadow(0 5px 7px rgba(23,60,44,.13));
+}
+
+
+/* =========================
+   REAL ROSE
+========================= */
+
+.preview-flower.rose{
+  width:82px;
+  height:82px;
+  background:transparent;
+  filter:drop-shadow(0 5px 6px rgba(23,60,44,.14));
+}
+
+.rose-petal{
+  position:absolute;
+  left:50%;
+  top:50%;
+
+  width:38px;
+  height:48px;
+
+  transform-origin:50% 82%;
+
+  border-radius:
+    52% 52%
+    48% 48%;
+
+  /* DEEPER CRIMSON ROSE */
+  background:
+    linear-gradient(
+      145deg,
+      #e47b7f 0%,
+      #b94f55 55%,
+      #963d46 100%
+    );
+
+  box-shadow:
+    inset -3px -5px 7px rgba(120,50,50,.13),
+    0 2px 3px rgba(80,40,40,.08);
+}
+
+.rose-petal.outer{
+  width:43px;
+  height:50px;
+}
+
+.rose-petal.inner{
+  width:31px;
+  height:39px;
+
+  background:
+    linear-gradient(
+      145deg,
+      #f19a9c,
+      #c75b60 65%,
+      #a9434b
+    );
+}
+
+.rose-center{
+  position:absolute;
+
+  left:50%;
+  top:50%;
+
+  width:30px;
+  height:30px;
+
+  transform:translate(-50%,-50%);
+
+  border-radius:50%;
+
+  background:
+    conic-gradient(
+      from 15deg,
+      #8f3640,
+      #d96b70,
+      #a9414a,
+      #e47c80,
+      #8f3640
+    );
+
+  box-shadow:
+    inset 0 0 0 4px rgba(255,255,255,.12),
+    0 2px 5px rgba(90,40,40,.12);
+
+  z-index:10;
+}
+
+.rose-center::after{
+  content:"";
+
+  position:absolute;
+
+  width:12px;
+  height:17px;
+
+  left:50%;
+  top:50%;
+
+  transform:
+    translate(-50%,-50%)
+    rotate(25deg);
+
+  border-radius:
+    60% 40%
+    55% 45%;
+
+  border:
+    3px solid #7d3039;
+
+  border-left-color:transparent;
+  border-bottom-color:transparent;
+}
+
+
+/* =========================
+   REAL PEONY
+========================= */
+
+.preview-flower.peony{
+  width:100px;
+  height:100px;
+
+  background:transparent;
+
+  filter:
+    drop-shadow(
+      0 6px 7px
+      rgba(23,60,44,.14)
+    );
+}
+
+.peony-petal{
+  position:absolute;
+
+  left:50%;
+  top:50%;
+
+  width:43px;
+  height:49px;
+
+  transform-origin:50% 82%;
+
+  border-radius:
+    55% 55%
+    48% 48%;
+
+  /* SOFT BLUSH PEONY */
+  background:
+    linear-gradient(
+      145deg,
+      #f4d4d8,
+      #e7aebc 60%,
+      #ce879d
+    );
+
+  box-shadow:
+    inset -3px -4px 7px
+    rgba(115,55,65,.11),
+
+    0 2px 3px
+    rgba(80,40,40,.06);
+}
+
+.peony-petal.outer{
+  width:48px;
+  height:53px;
+
+  background:
+    linear-gradient(
+      145deg,
+      #edc0ca,
+      #d995aa 62%,
+      #bd718d
+    );
+}
+
+.peony-petal.middle{
+  width:39px;
+  height:45px;
+
+  background:
+    linear-gradient(
+      145deg,
+      #f6dbe0,
+      #e8b5c2 65%,
+      #d18da2
+    );
+}
+
+.peony-petal.inner{
+  width:31px;
+  height:36px;
+
+  background:
+    linear-gradient(
+      145deg,
+      #fae8e9,
+      #ecc5cd 65%,
+      #d99eae
+    );
+}
+
+.peony-center{
+  position:absolute;
+
+  left:50%;
+  top:50%;
+
+  width:27px;
+  height:27px;
+
+  transform:translate(-50%,-50%);
+
+  border-radius:50%;
+
+  background:
+    radial-gradient(
+      circle at 45% 40%,
+      #fff0f1 0 18%,
+      #e0a6b3 20% 42%,
+      #f0c4cc 44% 62%,
+      #c47a91 64%
+    );
+
+  z-index:20;
+
+  box-shadow:
+    0 2px 5px
+    rgba(90,40,50,.12);
+}
+
+
+/* LILY */
+
+.preview-flower.lily{
+  width:104px;
+  height:104px;
+  background:transparent;
+  filter:drop-shadow(0 5px 7px rgba(23,60,44,.12));
+}
+
+.lily-petal{
+  position:absolute;
+  left:50%;
+  top:50%;
+  width:40px;
+  height:82px;
+  transform-origin:50% 85%;
+  transform:
+    translate(-50%,-85%)
+    rotate(var(--angle));
+
+  background:
+    linear-gradient(
+      180deg,
+      #fffdf7 0%,
+      #fff8ee 58%,
+      #f0ddd1 100%
+    );
+
+  border-radius:55% 55% 42% 42%;
+
+  box-shadow:
+    inset 0 -5px 8px rgba(190,150,130,.14),
+    0 2px 4px rgba(23,60,44,.08);
+}
+
+.lily-petal::after{
+  content:"";
+  position:absolute;
+  width:3px;
+  height:48px;
+  left:50%;
+  top:13px;
+  transform:translateX(-50%);
+  border-radius:999px;
+  background:linear-gradient(#dca7a2,rgba(220,167,162,0));
+}
+
+.lily-center{
+  position:absolute;
+  width:22px;
+  height:22px;
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-50%);
+  border-radius:50%;
+  background:
+    radial-gradient(
+      circle,
+      #d29b3f 0 35%,
+      #b8792c 36% 65%,
+      #8f5f29 66%
+    );
+  z-index:5;
+}
+
+
+/* TULIP */
+
+.preview-flower.tulip{
+  width:84px;
+  height:98px;
+
+  background:
+    linear-gradient(
+      110deg,
+      #e7b3ae 0%,
+      #d48d89 45%,
+      #bd706f 100%
+    );
+
+  border-radius:48% 48% 42% 42%;
+
+  clip-path:
+    polygon(
+      0 12%,22% 29%,35% 4%,50% 28%,
+      67% 3%,78% 29%,100% 10%,93% 72%,
+      76% 91%,50% 100%,24% 91%,7% 72%
+    );
+
+  box-shadow:
+    inset -8px -8px 14px rgba(100,45,45,.13);
+}
+
+
+/* WRAPPING */
+
+.preview-wrapper{
+  position:absolute;
+
+  width:290px;
+  height:225px;
+
+  left:50%;
+  top:var(--wrapper-top);
+
+  transform:translateX(-50%);
+
+  z-index:20;
+
+  clip-path:
+    polygon(
+      7% 0,
+      93% 0,
+      76% 100%,
+      24% 100%
+    );
+
+  border-radius:5px 5px 14px 14px;
+
+  box-shadow:
+    0 -5px 15px
+    rgba(23,60,44,.08);
+}
+
+.preview-wrapper::before{
+  content:"";
+
+  position:absolute;
+
+  left:5%;
+  right:5%;
+
+  top:0;
+
+  height:32px;
+
+  background:rgba(255,255,255,.16);
+
+  border-radius:3px;
+}
+
+.wrapper-ivory{background:#e1d9c8;}
+.wrapper-blush{background:#d4aaaa;}
+.wrapper-green{background:#315b47;}
+.wrapper-linen{background:#c4b69d;}
+
+
+/* RIBBON */
+
+.preview-ribbon{
+  position:absolute;
+
+  width:58px;
+  height:24px;
+
+  left:50%;
+
+  top:calc(var(--tie-y) - 12px);
+
+  transform:translateX(-50%);
+
+  border-radius:50%;
+
+  z-index:45;
+
+  box-shadow:
+    0 3px 5px
+    rgba(23,60,44,.15);
+}
+
+.preview-ribbon::before,
+.preview-ribbon::after{
+  content:"";
+
+  position:absolute;
+
+  width:35px;
+  height:25px;
+
+  top:-3px;
+
+  border-radius:70% 20% 70% 20%;
+}
+
+.preview-ribbon::before{
+  right:45px;
+  transform:rotate(-25deg);
+}
+
+.preview-ribbon::after{
+  left:45px;
+  transform:scaleX(-1) rotate(-25deg);
+}
+
+.ribbon-gold{background:#c6a665;}
+.ribbon-gold::before,
+.ribbon-gold::after{background:#c6a665;}
+
+.ribbon-white{background:#eeeae0;}
+.ribbon-white::before,
+.ribbon-white::after{background:#eeeae0;}
+
+.ribbon-green{background:#173c2c;}
+.ribbon-green::before,
+.ribbon-green::after{background:#173c2c;}
+
+.ribbon-pink{background:#c98c93;}
+.ribbon-pink::before,
+.ribbon-pink::after{background:#c98c93;}
+
+
+/* EMPTY */
+
+.preview-empty{
+  position:absolute;
+  inset:0;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  text-align:center;
+
+  color:#8b908a;
+  font-size:14px;
+
+  z-index:50;
+}
+
+.preview-bottom{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:18px 4px 2px;
+}
+
+.preview-total small{
+  display:block;
+  color:var(--muted);
+  font-size:11px;
+}
+
+.preview-total strong{
+  display:block;
+  font-family:"Playfair Display",serif;
+  font-size:27px;
+  color:var(--green);
+}
+
+.request-button{
+  border:none;
+  background:var(--green);
+  color:white;
+  padding:13px 20px;
+  border-radius:30px;
+  cursor:pointer;
+  font-weight:600;
+}
+
+
+/* OCCASIONS */
+
+.occasions-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+
+.occasion{
+  min-height:250px;
+  border-radius:20px;
+  padding:28px;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  background:#e6ddd0;
+  transition:.3s ease;
+}
+
+.occasion:nth-child(2){background:#ead4d1;}
+.occasion:nth-child(3){background:#d9dfd6;}
+
+.occasion:hover{
+  transform:translateY(-5px);
+}
+
+.occasion span{
+  text-transform:uppercase;
+  letter-spacing:2px;
+  font-size:10px;
+  font-weight:700;
+  color:var(--green);
+  margin-bottom:8px;
+}
+
+.occasion h3{
+  font-family:"Playfair Display",serif;
+  font-size:31px;
+  font-weight:400;
+  color:var(--green);
+}
+
+
+/* ABOUT */
+
+.about{
+  background:#f2ede3;
+}
+
+.about-grid{
+  display:grid;
+  grid-template-columns:.9fr 1.1fr;
+  gap:80px;
+  align-items:center;
+}
+
+.about-art{
+  height:470px;
+  background:#ddd4c5;
+  border-radius:22px;
+  position:relative;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.about-art-inner{
+  width:280px;
+  height:280px;
+  border-radius:50%;
+  border:1px solid rgba(23,60,44,.18);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+}
+
+.about-art-inner span{
+  font-family:"Playfair Display",serif;
+  color:var(--green);
+  font-size:26px;
+}
+
+.about-copy h2{
+  font-family:"Playfair Display",serif;
+  font-size:clamp(38px,5vw,58px);
+  font-weight:400;
+  color:var(--green);
+  line-height:1.05;
+  margin-bottom:24px;
+}
+
+.about-copy p{
+  color:var(--muted);
+  margin-bottom:18px;
+}
+
+
+/* SERVICES */
+
+.services-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+
+.service{
+  padding:30px;
+  border:1px solid var(--border);
+  border-radius:20px;
+  background:var(--white);
+}
+
+.service-number{
+  color:var(--gold);
+  font-size:12px;
+  letter-spacing:2px;
+  font-weight:700;
+  margin-bottom:35px;
+}
+
+.service h3{
+  font-family:"Playfair Display",serif;
+  font-size:28px;
+  font-weight:400;
+  color:var(--green);
+  margin-bottom:10px;
+}
+
+.service p{
+  color:var(--muted);
+  font-size:14px;
+}
+
+
+/* CONTACT */
+
+.contact{
+  background:var(--green);
+  color:white;
+}
+
+.contact-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:70px;
+  align-items:center;
+}
+
+.contact h2{
+  font-family:"Playfair Display",serif;
+  font-size:clamp(40px,5vw,60px);
+  font-weight:400;
+  line-height:1.05;
+  margin-bottom:18px;
+}
+
+.contact p{
+  color:rgba(255,255,255,.65);
+  max-width:500px;
+}
+
+.contact-info{
+  display:grid;
+  gap:15px;
+}
+
+.contact-item{
+  padding:20px;
+  border:1px solid rgba(255,255,255,.13);
+  border-radius:15px;
+}
+
+.contact-item small{
+  display:block;
+  color:#cbb57e;
+  text-transform:uppercase;
+  letter-spacing:2px;
+  font-size:10px;
+  margin-bottom:4px;
+}
+
+.contact-item strong{
+  font-size:15px;
+}
+
+
+/* FOOTER */
+
+footer{
+  background:#102b20;
+  color:white;
+  padding:30px 0;
+}
+
+.footer-inner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.footer-logo{
+  font-family:"Playfair Display",serif;
+  font-size:23px;
+}
+
+.footer-copy{
+  font-size:12px;
+  color:rgba(255,255,255,.45);
+}
+
+
+/* MODAL */
+
+.modal{
+  position:fixed;
+  inset:0;
+  background:rgba(10,30,22,.55);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  z-index:2000;
+  backdrop-filter:blur(6px);
+}
+
+.modal.active{
+  display:flex;
+}
+
+.modal-box{
+  width:min(500px,100%);
+  background:var(--white);
+  border-radius:22px;
+  padding:32px;
+  position:relative;
+  box-shadow:0 25px 80px rgba(0,0,0,.2);
+}
+
+.modal-close{
+  position:absolute;
+  top:15px;
+  right:18px;
+  width:32px;
+  height:32px;
+  border:none;
+  border-radius:50%;
+  background:#eee8db;
+  cursor:pointer;
+  color:var(--green);
+}
+
+.modal-box h2{
+  font-family:"Playfair Display",serif;
+  font-size:34px;
+  font-weight:400;
+  color:var(--green);
+  margin-bottom:6px;
+}
+
+.modal-box > p{
+  color:var(--muted);
+  font-size:14px;
+  margin-bottom:25px;
+}
+
+.order-summary{
+  background:#f1ece2;
+  border-radius:15px;
+  padding:18px;
+  margin-bottom:22px;
+}
+
+.summary-row{
+  display:flex;
+  justify-content:space-between;
+  gap:20px;
+  font-size:13px;
+  padding:7px 0;
+}
+
+.summary-row strong{
+  color:var(--green);
+}
+
+.modal-confirm{
+  width:100%;
+  border:none;
+  background:var(--green);
+  color:white;
+  padding:14px;
+  border-radius:30px;
+  cursor:pointer;
+  font-weight:600;
+}
+
+
+/* RESPONSIVE */
+
+@media(max-width:950px){
+
+  .hero-grid{
+    grid-template-columns:1fr;
+  }
+
+  .hero{
+    padding-top:120px;
+    padding-bottom:70px;
+  }
+
+  .hero-art{
+    height:450px;
+  }
+
+  .collection-grid{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .builder-layout{
+    grid-template-columns:1fr;
+  }
+
+  .preview-card{
+    position:relative;
+    top:auto;
+  }
+
+  .about-grid{
+    grid-template-columns:1fr;
+  }
+
+  .contact-grid{
+    grid-template-columns:1fr;
+  }
+
+}
+
+@media(max-width:760px){
+
+  nav{
+    height:68px;
+  }
+
+  .nav-links{
+    display:none;
+  }
+
+  .hero{
+    padding-top:100px;
+  }
+
+  .hero h1{
+    font-size:57px;
+    letter-spacing:-2px;
+  }
+
+  .hero-art{
+    height:390px;
+  }
+
+  .art-circle{
+    width:320px;
+    height:320px;
+  }
+
+  .flower.one{
+    left:40px;
+    top:75px;
+  }
+
+  .flower.two{
+    left:110px;
+    top:45px;
+  }
+
+  .flower.three{
+    right:30px;
+    top:80px;
+  }
+
+  section{
+    padding:80px 0;
+  }
+
+  .collection-grid{
+    grid-template-columns:1fr;
+  }
+
+  .flower-choice{
+    grid-template-columns:1fr;
+  }
+
+  .choice-grid{
+    grid-template-columns:1fr;
+  }
+
+  .occasions-grid{
+    grid-template-columns:1fr;
+  }
+
+  .services-grid{
+    grid-template-columns:1fr;
+  }
+
+  .builder-panel{
+    padding:22px;
+  }
+
+  .bouquet-preview{
+    height:390px;
+    --wrapper-top:210px;
+    --tie-y:238px;
+  }
+
+  .preview-wrapper{
+    width:255px;
+    height:200px;
+  }
+
+  .preview-flower.lily{
+    width:88px;
+    height:88px;
+  }
+
+  .lily-petal{
+    width:34px;
+    height:70px;
+  }
+
+  .preview-flower.tulip{
+    width:72px;
+    height:86px;
+  }
+
+  .preview-flower.rose{
+    width:72px;
+    height:72px;
+  }
+
+  .rose-petal.outer{
+    width:38px;
+    height:43px;
+  }
+
+  .rose-petal{
+    width:34px;
+    height:41px;
+  }
+
+  .rose-petal.inner{
+    width:27px;
+    height:34px;
+  }
+
+  .rose-center{
+    width:26px;
+    height:26px;
+  }
+
+  .preview-flower.peony{
+    width:84px;
+    height:84px;
+  }
+
+  .peony-petal.outer{
+    width:41px;
+    height:45px;
+  }
+
+  .peony-petal{
+    width:37px;
+    height:42px;
+  }
+
+  .peony-petal.middle{
+    width:34px;
+    height:39px;
+  }
+
+  .peony-petal.inner{
+    width:27px;
+    height:32px;
+  }
+
+  .about-art{
+    height:350px;
+  }
+
+  .footer-inner{
+    flex-direction:column;
+    gap:10px;
+    text-align:center;
+  }
+
+}
+
+</style>
+</head>
+
+<body>
+
+
+<!-- NAV -->
+
+<nav>
+  <div class="container nav-inner">
+
+    <a href="#" class="logo">flower.co</a>
+
+    <div class="nav-links">
+      <a href="#collection">Flowers</a>
+      <a href="#builder">Build a Bouquet</a>
+      <a href="#about">Our Story</a>
+      <a href="#contact" class="nav-button">Contact</a>
+    </div>
+
+  </div>
+</nav>
+
+
+<!-- HERO -->
+
+<section class="hero">
+
+  <div class="container hero-grid">
+
+    <div>
+
+      <div class="eyebrow">
+        Flowers • Made Personal
+      </div>
+
+      <h1>
+        Flowers that<br>
+        feel <span>like you.</span>
+      </h1>
+
+      <p class="hero-text">
+        Thoughtfully arranged flowers for the moments
+        worth remembering — and the moments that simply
+        deserve something beautiful.
+      </p>
+
+      <div class="hero-actions">
+
+        <a href="#builder" class="btn btn-primary">
+          Build your bouquet
+        </a>
+
+        <a href="#collection" class="btn btn-secondary">
+          Explore flowers
+        </a>
+
+      </div>
+
+    </div>
+
+    <div class="hero-art">
+
+      <div class="art-circle">
+
+        <div class="hero-stem s1"></div>
+        <div class="hero-stem s2"></div>
+        <div class="hero-stem s3"></div>
+
+        <div class="flower rose one"></div>
+        <div class="flower rose two"></div>
+        <div class="flower rose three"></div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- COLLECTION -->
+
+<section class="collection" id="collection">
+
+  <div class="container">
+
+    <div class="section-heading center">
+
+      <div class="eyebrow">
+        The collection
+      </div>
+
+      <h2>
+        Choose your flowers.
+      </h2>
+
+      <p>
+        A small collection of timeless blooms,
+        chosen to work beautifully together.
+      </p>
+
+    </div>
+
+    <div class="collection-grid">
+
+      <div class="collection-card">
+
+        <div class="card-art">
+          <div class="card-flower rose"></div>
+        </div>
+
+        <h3>Roses</h3>
+
+        <p>
+          Soft, romantic and effortlessly classic.
+        </p>
+
+      </div>
+
+
+      <div class="collection-card">
+
+        <div class="card-art">
+          <div class="card-flower lily"></div>
+        </div>
+
+        <h3>Lilies</h3>
+
+        <p>
+          Elegant blooms with a little more presence.
+        </p>
+
+      </div>
+
+
+      <div class="collection-card">
+
+        <div class="card-art">
+          <div class="card-flower tulip"></div>
+        </div>
+
+        <h3>Tulips</h3>
+
+        <p>
+          Simple, fresh and quietly playful.
+        </p>
+
+      </div>
+
+
+      <div class="collection-card">
+
+        <div class="card-art">
+          <div class="card-flower peony"></div>
+        </div>
+
+        <h3>Peonies</h3>
+
+        <p>
+          Full, soft and beautifully extravagant.
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- BUILDER -->
+
+<section class="builder" id="builder">
+
+  <div class="container">
+
+    <div class="section-heading">
+
+      <div class="eyebrow">
+        Make it yours
+      </div>
+
+      <h2>
+        Build your bouquet.
+      </h2>
+
+      <p>
+        Choose the flowers, wrapping and ribbon.
+        Watch your bouquet come together as you build it.
+      </p>
+
+    </div>
+
+
+    <div class="builder-layout">
+
+
+      <!-- BUILDER PANEL -->
+
+      <div class="builder-panel">
+
+        <div class="builder-step">
+
+          <div class="step-title">
+
+            <h3>
+              Choose your flowers
+            </h3>
+
+            <div class="step-number">
+              1
+            </div>
+
+          </div>
+
+
+          <div class="flower-choice">
+
+
+            <div class="flower-option">
+
+              <div class="flower-info">
+
+                <div class="flower-dot dot-rose"></div>
+
+                <div>
+                  <strong>Roses</strong>
+                  <small>MVR 65 each</small>
+                </div>
+
+              </div>
+
+              <div class="quantity">
+
+                <button onclick="changeQuantity('roses',-1)">
+                  −
+                </button>
+
+                <span id="qty-roses">0</span>
+
+                <button onclick="changeQuantity('roses',1)">
+                  +
+                </button>
+
+              </div>
+
+            </div>
+
+
+            <div class="flower-option">
+
+              <div class="flower-info">
+
+                <div class="flower-dot dot-lily"></div>
+
+                <div>
+                  <strong>Lilies</strong>
+                  <small>MVR 80 each</small>
+                </div>
+
+              </div>
+
+              <div class="quantity">
+
+                <button onclick="changeQuantity('lilies',-1)">
+                  −
+                </button>
+
+                <span id="qty-lilies">0</span>
+
+                <button onclick="changeQuantity('lilies',1)">
+                  +
+                </button>
+
+              </div>
+
+            </div>
+
+
+            <div class="flower-option">
+
+              <div class="flower-info">
+
+                <div class="flower-dot dot-tulip"></div>
+
+                <div>
+                  <strong>Tulips</strong>
+                  <small>MVR 55 each</small>
+                </div>
+
+              </div>
+
+              <div class="quantity">
+
+                <button onclick="changeQuantity('tulips',-1)">
+                  −
+                </button>
+
+                <span id="qty-tulips">0</span>
+
+                <button onclick="changeQuantity('tulips',1)">
+                  +
+                </button>
+
+              </div>
+
+            </div>
+
+
+            <div class="flower-option">
+
+              <div class="flower-info">
+
+                <div class="flower-dot dot-peony"></div>
+
+                <div>
+                  <strong>Peonies</strong>
+                  <small>MVR 95 each</small>
+                </div>
+
+              </div>
+
+              <div class="quantity">
+
+                <button onclick="changeQuantity('peonies',-1)">
+                  −
+                </button>
+
+                <span id="qty-peonies">0</span>
+
+                <button onclick="changeQuantity('peonies',1)">
+                  +
+                </button>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- WRAPPING -->
+
+        <div class="builder-step">
+
+          <div class="step-title">
+
+            <h3>
+              Choose your wrapping
+            </h3>
+
+            <div class="step-number">
+              2
+            </div>
+
+          </div>
+
+
+          <div class="choice-grid">
+
+            <button class="choice-button active" data-wrapping="ivory">
+              <strong>Ivory Paper</strong>
+              <span>MVR 100</span>
+            </button>
+
+            <button class="choice-button" data-wrapping="blush">
+              <strong>Blush Paper</strong>
+              <span>MVR 120</span>
+            </button>
+
+            <button class="choice-button" data-wrapping="green">
+              <strong>Forest Green</strong>
+              <span>MVR 120</span>
+            </button>
+
+            <button class="choice-button" data-wrapping="linen">
+              <strong>Natural Linen</strong>
+              <span>MVR 150</span>
+            </button>
+
+          </div>
+
+        </div>
+
+
+        <!-- RIBBON -->
+
+        <div class="builder-step">
+
+          <div class="step-title">
+
+            <h3>
+              Finish with a ribbon
+            </h3>
+
+            <div class="step-number">
+              3
+            </div>
+
+          </div>
+
+
+          <div class="choice-grid">
+
+            <button class="choice-button active" data-ribbon="gold">
+              <strong>Soft Gold</strong>
+              <span>MVR 50</span>
+            </button>
+
+            <button class="choice-button" data-ribbon="white">
+              <strong>Pearl White</strong>
+              <span>MVR 40</span>
+            </button>
+
+            <button class="choice-button" data-ribbon="green">
+              <strong>Deep Green</strong>
+              <span>MVR 40</span>
+            </button>
+
+            <button class="choice-button" data-ribbon="pink">
+              <strong>Dusty Pink</strong>
+              <span>MVR 40</span>
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- PREVIEW -->
+
+      <div class="preview-card">
+
+        <div class="preview-top">
+
+          <h3>
+            Your bouquet
+          </h3>
+
+          <div class="preview-count" id="flowerCount">
+            0 flowers
+          </div>
+
+        </div>
+
+
+        <div class="bouquet-preview" id="bouquetPreview">
+
+          <div
+            class="preview-wrapper wrapper-ivory"
+            id="previewWrapper"
+          ></div>
+
+          <div
+            class="preview-ribbon ribbon-gold"
+            id="previewRibbon"
+          ></div>
+
+          <div
+            class="preview-empty"
+            id="previewEmpty"
+          >
+            Start adding flowers<br>
+            to see your bouquet.
+          </div>
+
+        </div>
+
+
+        <div class="preview-bottom">
+
+          <div class="preview-total">
+
+            <small>
+              Estimated total
+            </small>
+
+            <strong id="totalPrice">
+              MVR 0
+            </strong>
+
+          </div>
+
+          <button
+            class="request-button"
+            id="requestButton"
+          >
+            Request bouquet
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- OCCASIONS -->
+
+<section>
+
+  <div class="container">
+
+    <div class="section-heading">
+
+      <div class="eyebrow">
+        For every moment
+      </div>
+
+      <h2>
+        Something beautiful,
+        whatever the reason.
+      </h2>
+
+    </div>
+
+
+    <div class="occasions-grid">
+
+      <div class="occasion">
+        <span>Celebrate</span>
+        <h3>Birthdays</h3>
+      </div>
+
+      <div class="occasion">
+        <span>Say it with flowers</span>
+        <h3>Just because</h3>
+      </div>
+
+      <div class="occasion">
+        <span>Make it memorable</span>
+        <h3>Special days</h3>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- ABOUT -->
+
+<section class="about" id="about">
+
+  <div class="container about-grid">
+
+    <div class="about-art">
+
+      <div class="about-art-inner">
+
+        <span>
+          flower.co<br>
+          <em>Made personal.</em>
+        </span>
+
+      </div>
+
+    </div>
+
+
+    <div class="about-copy">
+
+      <div class="eyebrow">
+        Our philosophy
+      </div>
+
+      <h2>
+        Flowers don't have
+        to be complicated.
+      </h2>
+
+      <p>
+        The best bouquets feel personal.
+        They feel like somebody actually thought
+        about what you would like.
+      </p>
+
+      <p>
+        That's why flower.co puts the choice in
+        your hands — from the first flower to the
+        final ribbon.
+      </p>
+
+      <p>
+        Beautiful flowers. Thoughtful details.
+        Nothing unnecessary.
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- SERVICES -->
+
+<section>
+
+  <div class="container">
+
+    <div class="section-heading center">
+
+      <div class="eyebrow">
+        More than flowers
+      </div>
+
+      <h2>
+        Made for real moments.
+      </h2>
+
+    </div>
+
+
+    <div class="services-grid">
+
+      <div class="service">
+
+        <div class="service-number">
+          01
+        </div>
+
+        <h3>
+          Custom Bouquets
+        </h3>
+
+        <p>
+          Build something completely your own
+          with the flowers, wrapping and details
+          you actually want.
+        </p>
+
+      </div>
+
+
+      <div class="service">
+
+        <div class="service-number">
+          02
+        </div>
+
+        <h3>
+          Thoughtful Gifting
+        </h3>
+
+        <p>
+          Beautiful arrangements designed to make
+          birthdays, celebrations and ordinary days
+          feel a little more special.
+        </p>
+
+      </div>
+
+
+      <div class="service">
+
+        <div class="service-number">
+          03
+        </div>
+
+        <h3>
+          Personal Details
+        </h3>
+
+        <p>
+          Add the little things that turn a bouquet
+          into something that actually means something.
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- CONTACT -->
+
+<section class="contact" id="contact">
+
+  <div class="container contact-grid">
+
+    <div>
+
+      <div class="eyebrow">
+        Let's make something beautiful
+      </div>
+
+      <h2>
+        Have something
+        in mind?
+      </h2>
+
+      <p>
+        Tell us what you're looking for and we'll
+        help turn the idea into a bouquet.
+      </p>
+
+    </div>
+
+
+    <div class="contact-info">
+
+      <div class="contact-item">
+
+        <small>Email</small>
+
+        <strong>
+          hello@flower.co
+        </strong>
+
+      </div>
+
+
+      <div class="contact-item">
+
+        <small>Phone</small>
+
+        <strong>
+          +960 000 0000
+        </strong>
+
+      </div>
+
+
+      <div class="contact-item">
+
+        <small>Hours</small>
+
+        <strong>
+          Sunday — Thursday
+        </strong>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+  <div class="container footer-inner">
+
+    <div class="footer-logo">
+      flower.co
+    </div>
+
+    <div class="footer-copy">
+      Concept website · Designed & developed by Zihan
+    </div>
+
+  </div>
+
+</footer>
+
+
+<!-- MODAL -->
+
+<div class="modal" id="requestModal">
+
+  <div class="modal-box">
+
+    <button class="modal-close" id="modalClose">
+      ×
+    </button>
+
+    <h2>
+      Your bouquet.
+    </h2>
+
+    <p>
+      Here's what you've put together.
+    </p>
+
+    <div
+      class="order-summary"
+      id="orderSummary"
+    ></div>
+
+    <button
+      class="modal-confirm"
+      id="confirmRequest"
+    >
+      Send bouquet request
+    </button>
+
+  </div>
+
+</div>
+
+
+<script>
+
+/* FLOWER DATA */
+
+const flowers = [
+
+  {
+    id:"roses",
+    name:"Roses",
+    price:65,
+    className:"rose"
+  },
+
+  {
+    id:"lilies",
+    name:"Lilies",
+    price:80,
+    className:"lily"
+  },
+
+  {
+    id:"tulips",
+    name:"Tulips",
+    price:55,
+    className:"tulip"
+  },
+
+  {
+    id:"peonies",
+    name:"Peonies",
+    price:95,
+    className:"peony"
+  }
+
+];
+
+
+/* STATE */
+
+const state = {
+
+  flowers:{
+    roses:0,
+    lilies:0,
+    tulips:0,
+    peonies:0
+  },
+
+  wrapping:"ivory",
+
+  ribbon:"gold"
+
+};
+
+
+/* QUANTITY */
+
+function changeQuantity(type,amount){
+
+  const current =
+    state.flowers[type];
+
+  const next =
+    Math.max(
+      0,
+      Math.min(
+        15,
+        current + amount
+      )
+    );
+
+  state.flowers[type] =
+    next;
+
+  document.getElementById(
+    `qty-${type}`
+  ).textContent =
+    next;
+
+  updateBouquet();
+
+}
+
+
+/* WRAPPING */
+
+document
+.querySelectorAll("[data-wrapping]")
+.forEach(button => {
+
+  button.addEventListener(
+    "click",
+    () => {
+
+      document
+      .querySelectorAll(
+        "[data-wrapping]"
+      )
+      .forEach(item =>
+        item.classList.remove(
+          "active"
+        )
+      );
+
+      button.classList.add(
+        "active"
+      );
+
+      state.wrapping =
+        button.dataset.wrapping;
+
+      updateBouquet();
+
+    }
+  );
+
+});
+
+
+/* RIBBON */
+
+document
+.querySelectorAll("[data-ribbon]")
+.forEach(button => {
+
+  button.addEventListener(
+    "click",
+    () => {
+
+      document
+      .querySelectorAll(
+        "[data-ribbon]"
+      )
+      .forEach(item =>
+        item.classList.remove(
+          "active"
+        )
+      );
+
+      button.classList.add(
+        "active"
+      );
+
+      state.ribbon =
+        button.dataset.ribbon;
+
+      updateBouquet();
+
+    }
+  );
+
+});
+
+
+/* BUILD BOUQUET */
+
+function updateBouquet(){
+
+  const preview =
+    document.getElementById(
+      "bouquetPreview"
+    );
+
+  const empty =
+    document.getElementById(
+      "previewEmpty"
+    );
+
+  const wrapper =
+    document.getElementById(
+      "previewWrapper"
+    );
+
+  const ribbon =
+    document.getElementById(
+      "previewRibbon"
+    );
+
+
+  preview
+  .querySelectorAll(
+    ".preview-flower,.preview-stem"
+  )
+  .forEach(
+    el => el.remove()
+  );
+
+
+  let total = 0;
+  let flowerIndex = 0;
+
+
+  const positions = [
+
+    {x:50,y:14,r:0},
+
+    {x:38,y:18,r:-12},
+    {x:62,y:18,r:12},
+
+    {x:28,y:28,r:-22},
+    {x:50,y:25,r:0},
+    {x:72,y:28,r:22},
+
+    {x:34,y:37,r:-12},
+    {x:50,y:35,r:0},
+    {x:66,y:37,r:12},
+
+    {x:40,y:45,r:-6},
+    {x:60,y:45,r:6},
+
+    {x:50,y:48,r:0}
+
+  ];
+
+
+  const styles =
+    getComputedStyle(
+      preview
+    );
+
+  const tieX =
+    preview.clientWidth / 2;
+
+  const tieY =
+    parseFloat(
+      styles.getPropertyValue(
+        "--tie-y"
+      )
+    );
+
+
+  Object.entries(
+    state.flowers
+  ).forEach(
+    ([type,quantity]) => {
+
+      const flowerData =
+        flowers.find(
+          flower =>
+            flower.id === type
+        );
+
+
+      for(
+        let i=0;
+        i<quantity;
+        i++
+      ){
+
+        const pos =
+          positions[
+            flowerIndex %
+            positions.length
+          ];
+
+
+        const centerX =
+          preview.clientWidth *
+          (pos.x / 100);
+
+        const centerY =
+          preview.clientHeight *
+          (pos.y / 100);
+
+
+        /* FLOWER */
+
+        const flower =
+          document.createElement(
+            "div"
+          );
+
+        flower.className =
+          `preview-flower ${flowerData.className}`;
+
+
+        flower.style.left =
+          `${centerX}px`;
+
+        flower.style.top =
+          `${centerY}px`;
+
+        flower.style.transform =
+          `translate(-50%,-50%) rotate(${pos.r}deg)`;
+
+
+        /* ROSE PETALS */
+
+        if(type === "roses"){
+
+          const angles = [
+            0,
+            45,
+            90,
+            135,
+            180,
+            225,
+            270,
+            315
+          ];
+
+
+          angles.forEach(
+            (angle,index) => {
+
+              const petal =
+                document.createElement(
+                  "span"
+                );
+
+              petal.className =
+                index < 5
+                  ? "rose-petal outer"
+                  : "rose-petal inner";
+
+              petal.style.transform =
+                `
+                translate(-50%,-82%)
+                rotate(${angle}deg)
+                `;
+
+              flower.appendChild(
+                petal
+              );
+
+            }
+          );
+
+
+          const center =
+            document.createElement(
+              "span"
+            );
+
+          center.className =
+            "rose-center";
+
+          flower.appendChild(
+            center
+          );
+
+        }
+
+
+        /* LILY PETALS */
+
+        if(type === "lilies"){
+
+          for(
+            let p=0;
+            p<6;
+            p++
+          ){
+
+            const petal =
+              document.createElement(
+                "span"
+              );
+
+            petal.className =
+              "lily-petal";
+
+            petal.style.setProperty(
+              "--angle",
+              `${p * 60}deg`
+            );
+
+            flower.appendChild(
+              petal
+            );
+
+          }
+
+
+          const center =
+            document.createElement(
+              "span"
+            );
+
+          center.className =
+            "lily-center";
+
+          flower.appendChild(
+            center
+          );
+
+        }
+
+
+        /* PEONY PETALS */
+
+        if(type === "peonies"){
+
+          const outerAngles = [
+            0,
+            45,
+            90,
+            135,
+            180,
+            225,
+            270,
+            315
+          ];
+
+
+          outerAngles.forEach(
+            angle => {
+
+              const petal =
+                document.createElement(
+                  "span"
+                );
+
+              petal.className =
+                "peony-petal outer";
+
+              petal.style.transform =
+                `
+                translate(-50%,-82%)
+                rotate(${angle}deg)
+                `;
+
+              flower.appendChild(
+                petal
+              );
+
+            }
+          );
+
+
+          const middleAngles = [
+            22,
+            82,
+            142,
+            202,
+            262,
+            322
+          ];
+
+
+          middleAngles.forEach(
+            angle => {
+
+              const petal =
+                document.createElement(
+                  "span"
+                );
+
+              petal.className =
+                "peony-petal middle";
+
+              petal.style.transform =
+                `
+                translate(-50%,-82%)
+                rotate(${angle}deg)
+                `;
+
+              flower.appendChild(
+                petal
+              );
+
+            }
+          );
+
+
+          const innerAngles = [
+            0,
+            60,
+            120,
+            180,
+            240,
+            300
+          ];
+
+
+          innerAngles.forEach(
+            angle => {
+
+              const petal =
+                document.createElement(
+                  "span"
+                );
+
+              petal.className =
+                "peony-petal inner";
+
+              petal.style.transform =
+                `
+                translate(-50%,-82%)
+                rotate(${angle}deg)
+                `;
+
+              flower.appendChild(
+                petal
+              );
+
+            }
+          );
+
+
+          const center =
+            document.createElement(
+              "span"
+            );
+
+          center.className =
+            "peony-center";
+
+          flower.appendChild(
+            center
+          );
+
+        }
+
+
+        preview.appendChild(
+          flower
+        );
+
+
+        /* STEM */
+
+        const stem =
+          document.createElement(
+            "div"
+          );
+
+        stem.className =
+          "preview-stem";
+
+
+        const dx =
+          tieX - centerX;
+
+        const dy =
+          tieY - centerY;
+
+        const distance =
+          Math.sqrt(
+            dx * dx +
+            dy * dy
+          );
+
+        const angle =
+          Math.atan2(
+            dy,
+            dx
+          ) *
+          180 /
+          Math.PI;
+
+
+        stem.style.left =
+          `${centerX}px`;
+
+        stem.style.top =
+          `${centerY}px`;
+
+        stem.style.width =
+          `${distance}px`;
+
+        stem.style.transform =
+          `rotate(${angle}deg)`;
+
+
+        preview.insertBefore(
+          stem,
+          flower
+        );
+
+
+        total +=
+          flowerData.price;
+
+        flowerIndex++;
+
+      }
+
+    }
+  );
+
+
+  wrapper.className =
+    `preview-wrapper wrapper-${state.wrapping}`;
+
+
+  ribbon.className =
+    `preview-ribbon ribbon-${state.ribbon}`;
+
+
+  empty.style.display =
+    flowerIndex === 0
+      ? "flex"
+      : "none";
+
+
+  document.getElementById(
+    "totalPrice"
+  ).textContent =
+    `MVR ${total}`;
+
+
+  document.getElementById(
+    "flowerCount"
+  ).textContent =
+    `${flowerIndex} flower${
+      flowerIndex === 1
+        ? ""
+        : "s"
+    }`;
+
+}
+
+
+/* MODAL */
+
+const modal =
+  document.getElementById(
+    "requestModal"
+  );
+
+const requestButton =
+  document.getElementById(
+    "requestButton"
+  );
+
+const modalClose =
+  document.getElementById(
+    "modalClose"
+  );
+
+const summary =
+  document.getElementById(
+    "orderSummary"
+  );
+
+const confirmRequest =
+  document.getElementById(
+    "confirmRequest"
+  );
+
+
+requestButton.addEventListener(
+  "click",
+  () => {
+
+    const selected = [];
+
+    let total = 0;
+
+
+    Object.entries(
+      state.flowers
+    ).forEach(
+      ([type,quantity]) => {
+
+        if(quantity <= 0)
+          return;
+
+
+        const flower =
+          flowers.find(
+            item =>
+              item.id === type
+          );
+
+
+        selected.push({
+          name:flower.name,
+          quantity,
+          price:
+            flower.price *
+            quantity
+        });
+
+
+        total +=
+          flower.price *
+          quantity;
+
+      }
+    );
+
+
+    if(selected.length === 0){
+
+      alert(
+        "Add at least one flower first."
+      );
+
+      return;
+
+    }
+
+
+    const wrappingPrices = {
+      ivory:100,
+      blush:120,
+      green:120,
+      linen:150
+    };
+
+
+    const ribbonPrices = {
+      gold:40,
+      white:30,
+      green:30,
+      pink:30
+    };
+
+
+    total +=
+      wrappingPrices[
+        state.wrapping
+      ];
+
+    total +=
+      ribbonPrices[
+        state.ribbon
+      ];
+
+
+    let html = "";
+
+
+    selected.forEach(
+      item => {
+
+        html += `
+          <div class="summary-row">
+
+            <span>
+              ${item.quantity} × ${item.name}
+            </span>
+
+            <strong>
+              MVR ${item.price}
+            </strong>
+
+          </div>
+        `;
+
+      }
+    );
+
+
+    html += `
+
+      <div class="summary-row">
+
+        <span>
+          Wrapping
+        </span>
+
+        <strong>
+          MVR ${wrappingPrices[state.wrapping]}
+        </strong>
+
+      </div>
+
+
+      <div class="summary-row">
+
+        <span>
+          Ribbon
+        </span>
+
+        <strong>
+          MVR ${ribbonPrices[state.ribbon]}
+        </strong>
+
+      </div>
+
+
+      <div
+        class="summary-row"
+        style="
+          border-top:1px solid rgba(23,60,44,.12);
+          margin-top:8px;
+          padding-top:14px;
+        "
+      >
+
+        <strong>
+          Estimated total
+        </strong>
+
+        <strong>
+          MVR ${total}
+        </strong>
+
+      </div>
+
+    `;
+
+
+    summary.innerHTML =
+      html;
+
+
+    modal.classList.add(
+      "active"
+    );
+
+  }
+);
+
+
+/* CLOSE MODAL */
+
+modalClose.addEventListener(
+  "click",
+  () => {
+
+    modal.classList.remove(
+      "active"
+    );
+
+  }
+);
+
+
+/* OUTSIDE CLICK */
+
+modal.addEventListener(
+  "click",
+  event => {
+
+    if(
+      event.target === modal
+    ){
+
+      modal.classList.remove(
+        "active"
+      );
+
+    }
+
+  }
+);
+
+
+/* DEMO REQUEST */
+
+confirmRequest.addEventListener(
+  "click",
+  () => {
+
+    alert(
+      "Your bouquet request has been prepared. A real flower.co website could send this directly to WhatsApp, email, or an order system."
+    );
+
+    modal.classList.remove(
+      "active"
+    );
+
+  }
+);
+
+
+/* INITIALIZE */
+
+updateBouquet();
+
+</script>
+
+</body>
+</html>
